@@ -1,0 +1,563 @@
+      /* ============================================================
+     TOKENS
+     ============================================================ */
+      :root {
+        --cream: #faf6ee;
+        --sand: #f4ebda;
+        --sand-dark: #e4d6ba;
+        --ink: #34302a;
+        --ink-soft: #73695c;
+        --sage: #7c9473;
+        --sage-deep: #5f7656;
+        --slate: #6f8599;
+        --gold: #c9a463;
+        --gold-deep: #ad8a4c;
+        --mauve: #9c7a8b;
+        --teal: #a9c0be;
+        --white: #ffffff;
+        --radius-lg: 22px;
+        --radius-md: 14px;
+        --radius-sm: 9px;
+        --shadow-card:
+          0 14px 36px -10px rgba(52, 48, 42, 0.14),
+          0 2px 10px -2px rgba(52, 48, 42, 0.06);
+        --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          Segoe UI,
+          sans-serif;
+        background: var(--cream);
+        color: var(--ink);
+        min-height: 100vh;
+        min-height: 100dvh; /* evita el salto de la barra del navegador en móvil */
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.6;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Fraunces", serif;
+        font-weight: 600;
+        color: var(--ink);
+        margin: 0 0 0.4em;
+      }
+      p {
+        margin: 0 0 1em;
+      }
+      button {
+        font: inherit;
+      }
+
+      /* quiet ambient background wash — the page stays calm so the
+     waypoint trail (the one signature element) can carry the
+     "mapa / journey" idea without competing decoration */
+      .bg-wash {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background:
+          radial-gradient(
+            circle at 6% 4%,
+            rgba(124, 148, 115, 0.1),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 96% 96%,
+            rgba(201, 164, 99, 0.13),
+            transparent 42%
+          ),
+          radial-gradient(
+            circle at 92% 6%,
+            rgba(111, 133, 153, 0.08),
+            transparent 38%
+          );
+      }
+
+      main {
+        max-width: 740px;
+        margin: 0 auto;
+        padding: 32px 18px 70px;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .wordmark {
+        text-align: center;
+        font-size: 0.72rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--sage-deep);
+        font-weight: 600;
+        margin-bottom: 18px;
+      }
+
+      .card {
+        background: var(--white);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-card);
+        padding: 38px 30px;
+        animation: rise 0.45s var(--ease);
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.001s !important;
+          transition-duration: 0.001s !important;
+        }
+      }
+
+      .eyebrow {
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--sage-deep);
+        font-weight: 700;
+        margin-bottom: 10px;
+        display: block;
+      }
+
+      /* -------- buttons -------- */
+      .btn {
+        border: none;
+        border-radius: 999px;
+        padding: 14px 26px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.95rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition:
+          transform 0.15s var(--ease),
+          box-shadow 0.15s var(--ease),
+          background 0.15s,
+          opacity 0.15s;
+        white-space: nowrap;
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, var(--sage), var(--sage-deep));
+        color: #fff;
+        box-shadow: 0 10px 22px -8px rgba(95, 118, 86, 0.5);
+      }
+      .btn-primary:hover:not(:disabled) {
+        transform: translateY(-1px);
+        box-shadow: 0 12px 26px -8px rgba(95, 118, 86, 0.6);
+      }
+      .btn-primary:disabled {
+        opacity: 0.38;
+        cursor: not-allowed;
+        box-shadow: none;
+        transform: none;
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--ink);
+        border: 1.5px solid var(--sand-dark);
+      }
+      .btn-ghost:hover {
+        background: var(--sand);
+      }
+      .btn-gold {
+        background: linear-gradient(135deg, var(--gold), var(--gold-deep));
+        color: #fff;
+        box-shadow: 0 10px 22px -8px rgba(173, 138, 76, 0.5);
+      }
+      .btn-gold:hover {
+        transform: translateY(-1px);
+      }
+      .btn:focus-visible {
+        outline: 3px solid var(--slate);
+        outline-offset: 2px;
+      }
+      .btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      .btn-block {
+        width: 100%;
+        justify-content: center;
+      }
+
+      /* -------- intro / instructions -------- */
+      .intro-title {
+        font-size: 1.9rem;
+        text-align: center;
+        line-height: 1.25;
+      }
+      .intro-sub {
+        text-align: center;
+        color: var(--ink-soft);
+        font-size: 1.02rem;
+        max-width: 520px;
+        margin: 0 auto 22px;
+      }
+      .intro-body {
+        color: var(--ink);
+        font-size: 0.97rem;
+      }
+      .intro-body p {
+        margin-bottom: 1.05em;
+      }
+      .divider {
+        height: 1px;
+        background: var(--sand-dark);
+        margin: 24px 0;
+      }
+      .center {
+        text-align: center;
+      }
+      .instructions-list {
+        background: var(--sand);
+        border-radius: var(--radius-md);
+        padding: 18px 20px;
+        margin: 18px 0;
+        font-size: 0.92rem;
+        color: var(--ink-soft);
+      }
+      .instructions-list strong {
+        color: var(--ink);
+      }
+
+      /* -------- form -------- */
+      .field {
+        margin-bottom: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .field label {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+      }
+      .field input {
+        font-family: "Inter";
+        font-size: 0.97rem;
+        padding: 12px 14px;
+        border-radius: var(--radius-sm);
+        border: 1.5px solid var(--sand-dark);
+        background: var(--cream);
+        color: var(--ink);
+        width: 100%;
+      }
+      .field input:focus {
+        outline: none;
+        border-color: var(--sage);
+        box-shadow: 0 0 0 3px rgba(124, 148, 115, 0.18);
+      }
+      .field-row {
+        display: flex;
+        gap: 14px;
+      }
+      .field-row .field {
+        flex: 1;
+        min-width: 0;
+      }
+      .field-hint {
+        font-size: 0.78rem;
+        color: var(--ink-soft);
+        margin-top: -4px;
+      }
+      .field-error {
+        font-size: 0.78rem;
+        color: #a14b4b;
+        min-height: 1em;
+      }
+
+      /* -------- waypoint progress trail (signature element) -------- */
+      .trail-wrap {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 26px;
+      }
+      .trail-track {
+        position: relative;
+        flex: 1;
+        height: 6px;
+        background: var(--sand-dark);
+        border-radius: 99px;
+      }
+      .trail-fill {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        border-radius: 99px;
+        background: linear-gradient(90deg, var(--sage), var(--gold));
+        transition: width 0.4s var(--ease);
+      }
+      .trail-marker {
+        position: absolute;
+        top: 50%;
+        width: 15px;
+        height: 15px;
+        background: #fff;
+        border: 3px solid var(--sage-deep);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition: left 0.4s var(--ease);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      }
+      .trail-count {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+        white-space: nowrap;
+      }
+
+      /* -------- question / options -------- */
+      .scene {
+        font-family: "Fraunces", serif;
+        font-style: italic;
+        font-size: 1.18rem;
+        line-height: 1.5;
+        color: var(--ink);
+        margin-bottom: 24px;
+      }
+      .options {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .option {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        text-align: left;
+        width: 100%;
+        background: var(--cream);
+        border: 1.5px solid var(--sand-dark);
+        border-radius: var(--radius-md);
+        padding: 14px 16px;
+        font-family: "Inter";
+        font-size: 0.95rem;
+        color: var(--ink);
+        cursor: pointer;
+        transition:
+          border-color 0.15s var(--ease),
+          background 0.15s var(--ease),
+          box-shadow 0.15s var(--ease);
+      }
+      .option:hover {
+        border-color: var(--sage);
+        background: var(--sand);
+      }
+      .option.selected {
+        border-color: var(--sage-deep);
+        background: #f1f4ee;
+        box-shadow: 0 0 0 3px rgba(124, 148, 115, 0.18);
+      }
+      .option:focus-visible {
+        outline: 3px solid var(--slate);
+        outline-offset: 2px;
+      }
+      .option-dot {
+        flex: 0 0 18px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        border: 2px solid var(--sand-dark);
+        margin-top: 2px;
+        position: relative;
+        background: #fff;
+      }
+      .option.selected .option-dot {
+        border-color: var(--sage-deep);
+      }
+      .option.selected .option-dot::after {
+        content: "";
+        position: absolute;
+        inset: 3px;
+        background: var(--sage-deep);
+        border-radius: 50%;
+      }
+
+      .nav-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 28px;
+        gap: 12px;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+
+      /* -------- results -------- */
+      .profile-hero {
+        text-align: center;
+        margin-bottom: 6px;
+      }
+      .profile-tag {
+        display: inline-block;
+        padding: 6px 16px;
+        border-radius: 99px;
+        background: var(--sand);
+        color: var(--sage-deep);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      .profile-title {
+        font-size: 1.65rem;
+      }
+      .chart-wrap {
+        margin: 30px 0 6px;
+      }
+      canvas#barChart {
+        width: 100%;
+        height: 240px;
+        display: block;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        justify-content: center;
+        margin-top: 14px;
+        font-size: 0.8rem;
+        color: var(--ink-soft);
+      }
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .legend-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex: 0 0 10px;
+      }
+      .section-block {
+        margin-top: 28px;
+        padding-top: 22px;
+        border-top: 1px solid var(--sand-dark);
+      }
+      .section-block h3 {
+        font-size: 1.05rem;
+        margin-bottom: 10px;
+        color: var(--sage-deep);
+      }
+      .section-block p {
+        font-size: 0.95rem;
+      }
+      .quote-block {
+        font-family: "Fraunces", serif;
+        font-style: italic;
+        font-size: 1.15rem;
+        text-align: center;
+        color: var(--ink);
+        margin: 14px 0 0;
+      }
+      .secondary-card {
+        background: var(--sand);
+        border-radius: var(--radius-md);
+        padding: 18px 20px;
+        margin-top: 10px;
+      }
+      .actions-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 32px;
+      }
+      .tie-note {
+        background: var(--sand);
+        border-radius: var(--radius-md);
+        padding: 14px 18px;
+        font-size: 0.88rem;
+        color: var(--ink-soft);
+        margin-top: 10px;
+        text-align: center;
+      }
+      .btn-danger {
+        background: linear-gradient(135deg, #b5615f, #9b4f4d);
+        color: #fff;
+        box-shadow: 0 10px 22px -8px rgba(155, 79, 77, 0.45);
+      }
+      .btn-danger:hover {
+        transform: translateY(-1px);
+      }
+      .confirm-block {
+        margin-top: 32px;
+        text-align: center;
+      }
+      .confirm-block p {
+        font-size: 0.9rem;
+        color: var(--ink-soft);
+        margin-bottom: 14px;
+      }
+      .status-note {
+        font-size: 0.82rem;
+        color: var(--ink-soft);
+        text-align: center;
+        margin-top: 12px;
+        min-height: 1.2em;
+      }
+
+      /* -------- responsive -------- */
+      @media (min-width: 600px) {
+        main {
+          padding: 54px 24px 90px;
+        }
+        .card {
+          padding: 48px 46px;
+        }
+        .intro-title {
+          font-size: 2.3rem;
+        }
+        .scene {
+          font-size: 1.3rem;
+        }
+        .profile-title {
+          font-size: 2rem;
+        }
+      }
+      @media (max-width: 399px) {
+        .card {
+          padding: 28px 18px;
+        }
+        .field-row {
+          flex-direction: column;
+          gap: 18px;
+        }
+        .nav-row {
+          flex-wrap: wrap;
+        }
+      }
+    
